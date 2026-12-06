@@ -2,7 +2,7 @@ import streamlit as st
 import calendar
 from datetime import date
 
-st.set_page_config(page_title="Kabisat & Kalender", page_icon="🌙")
+st.set_page_config(page_title="Kabisat & Kalender", page_icon="📅")
 
 st.markdown("""
 <style>
@@ -10,13 +10,12 @@ st.markdown("""
         background-color: #0A2A5E;
         background-image:
             radial-gradient(circle, white 1.5px, transparent 1.5px),
-            radial-gradient(circle, #FFE97A 1.5px, transparent 1.5px),
-            radial-gradient(circle, white 1px, transparent 1px);
-        background-size: 120px 120px, 180px 180px, 90px 90px;
-        background-position: 0 0, 60px 40px, 30px 80px;
+            radial-gradient(circle, #FFE97A 1.5px, transparent 1.5px);
+        background-size: 120px 120px, 180px 180px;
+        background-position: 0 0, 60px 40px;
     }
     h1, h2, h3 { color: white !important; text-align: center; }
-    p, label, span, div { color: white !important; }
+    p, label, span { color: white !important; }
     .stButton>button {
         background-color: #BFE6FF !important;
         color: black !important;
@@ -26,14 +25,15 @@ st.markdown("""
         font-weight: bold;
     }
     .stButton>button:hover { background-color: #8FD4FF !important; color: black !important; }
-    /* biar kotak input tetep keliatan */
     input, select { color: black !important; background-color: white !important; }
+    table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; }
+    th { background: #BFE6FF; color: black !important; padding: 8px; text-align: center; }
+    td { color: black !important; padding: 10px; text-align: center; border: 1px solid #E0E0E0; }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("🌙⭐ Kabisat & Kalender ⭐🌙")
-st.write("Halo Naomi! Cek tahun kabisat & lihat kalender yuk ✨")
-st.write("🌟 🌙 ⭐ 🌟 🌙 ⭐ 🌟 🌙")
+st.title("Kabisat & Kalender")
+st.markdown("<p style='text-align:center; font-size:18px;'>Halo Naomi! ✨<br>Setiap tanggal punya cerita, yuk cari tahu hari spesialmu di sini!</p>", unsafe_allow_html=True)
 
 st.divider()
 
@@ -59,18 +59,19 @@ tahun_kal = st.number_input("Tahun Kalender", min_value=1, max_value=9999, value
 
 if st.button("Tampilkan Kalender"):
     st.balloons()
-    st.subheader(f"📆 {calendar.month_name[bulan]} {tahun_kal}")
+    st.subheader(f"{calendar.month_name[bulan]} {tahun_kal}")
     cal = calendar.monthcalendar(tahun_kal, bulan)
-    cols = st.columns(7)
     hari = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"]
-    for i, h in enumerate(hari):
-        cols[i].markdown(f"**{h}**")
+    html = "<table><tr>" + "".join([f"<th>{h}</th>" for h in hari]) + "</tr>"
     for minggu in cal:
-        cols = st.columns(7)
-        for i, tgl in enumerate(minggu):
+        html += "<tr>"
+        for tgl in minggu:
             if tgl == 0:
-                cols[i].write("")
+                html += "<td></td>"
             elif tgl == date.today().day and bulan == date.today().month and tahun_kal == date.today().year:
-                cols[i].markdown(f"**🌙 {tgl}**")
+                html += f"<td style='background:#BFE6FF; font-weight:bold;'>🔵 {tgl}</td>"
             else:
-                cols[i].write(str(tgl))
+                html += f"<td>{tgl}</td>"
+        html += "</tr>"
+    html += "</table>"
+    st.markdown(html, unsafe_allow_html=True)
