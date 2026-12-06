@@ -39,7 +39,7 @@ def get_zodiak(d, m):
     return hasil
 
 st.title("Kabisat & Kalender")
-st.markdown("<p style='text-align:center;'>Halo Naomi! Setiap tanggal punya cerita, yuk cari tahu hari spesialmu di sini!</p>", unsafe_allow_html=True)
+st.markdown("<p style='text-align:center;'>Hallo sobat! setiap tanggal punya cerita, yuk cari tahu hari spesial mu disini! ✨</p>", unsafe_allow_html=True)
 st.divider()
 
 st.header("1. Cek Tahun Kabisat")
