@@ -6,7 +6,14 @@ st.set_page_config(page_title="Kabisat & Kalender", page_icon="📅")
 
 st.markdown("""
 <style>
-.stApp { background-color: #0A2A5E; }
+.stApp {
+    background-color: #0A2A5E;
+    background-image:
+        radial-gradient(circle, white 1.5px, transparent 1.5px),
+        radial-gradient(circle, #FFE97A 1.5px, transparent 1.5px);
+    background-size: 120px 120px, 180px 180px;
+    background-position: 0 0, 60px 40px;
+}
 h1, h2, h3 { color: white !important; text-align: center; }
 p, label, span { color: white !important; }
 .stButton>button { background-color: #BFE6FF !important; color: black !important; border-radius: 20px; width: 100%; border: none; font-weight: bold; }
