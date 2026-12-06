@@ -32,46 +32,11 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-st.title("Kabisat & Kalender")
-st.markdown("<p style='text-align:center; font-size:18px;'>Halo Naomi! ✨<br>Setiap tanggal punya cerita, yuk cari tahu hari spesialmu di sini!</p>", unsafe_allow_html=True)
-
-st.divider()
-
-# FITUR 1
-st.header("1. Cek Tahun Kabisat")
-tahun = st.number_input("Masukkan Tahun", min_value=1, max_value=9999, value=2026, step=1)
-
-if st.button("Cek Tahun"):
-    if (tahun % 4 == 0 and tahun % 100 != 0) or (tahun % 400 == 0):
-        st.balloons()
-        st.success(f"🎉 Tahun {tahun} adalah TAHUN KABISAT! Ada 29 Februari.")
-        st.snow()
-    else:
-        st.snow()
-        st.info(f"Tahun {tahun} BUKAN tahun kabisat. Coba tahun lain yuk!")
-
-st.divider()
-
-# FITUR 2
-st.header("2. Kalender Bulanan")
-bulan = st.selectbox("Pilih Bulan", list(range(1,13)), format_func=lambda x: calendar.month_name[x])
-tahun_kal = st.number_input("Tahun Kalender", min_value=1, max_value=9999, value=2026, step=1)
-
-if st.button("Tampilkan Kalender"):
-    st.balloons()
-    st.subheader(f"{calendar.month_name[bulan]} {tahun_kal}")
-    cal = calendar.monthcalendar(tahun_kal, bulan)
-    hari = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"]
-    html = "<table><tr>" + "".join([f"<th>{h}</th>" for h in hari]) + "</tr>"
-    for minggu in cal:
-        html += "<tr>"
-        for tgl in minggu:
-            if tgl == 0:
-                html += "<td></td>"
-            elif tgl == date.today().day and bulan == date.today().month and tahun_kal == date.today().year:
-                html += f"<td style='background:#BFE6FF; font-weight:bold;'>🔵 {tgl}</td>"
-            else:
-                html += f"<td>{tgl}</td>"
-        html += "</tr>"
-    html += "</table>"
-    st.markdown(html, unsafe_allow_html=True)
+def zodiak(d, m):
+    if (m==3 and d>=21) or (m==4 and d<=19): return "Aries ♈"
+    if (m==4 and d>=20) or (m==5 and d<=20): return "Taurus ♉"
+    if (m==5 and d>=21) or (m==6 and d<=20): return "Gemini ♊"
+    if (m==6 and d>=21) or (m==7 and d<=22): return "Cancer ♋"
+    if (m==7 and d>=23) or (m==8 and d<=22): return "Leo ♌"
+    if (m==8 and d>=23) or (m==9 and d<=22): return "Virgo ♍"
+    if (m==9 and d>=23
