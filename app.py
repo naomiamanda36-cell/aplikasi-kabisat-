@@ -110,3 +110,5 @@ if st.button("Hitung Mundur Ultahku"):
         sisa = (ultah_berikutnya - hari_ini).days
         st.balloons()
         st.success(f"Tinggal {sisa} hari lagi menuju ultah kamu!")
+        st.divider()
+st.markdown("<p style='text-align:center; font-size:14px;'>Dibuat dengan 💙 oleh Naomi ✨</p>", unsafe_allow_html=True)
