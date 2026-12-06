@@ -2,20 +2,38 @@ import streamlit as st
 import calendar
 from datetime import date
 
-st.set_page_config(page_title="Kabisat & Kalender", page_icon="📅")
+st.set_page_config(page_title="Kabisat & Kalender", page_icon="🌙")
 
 st.markdown("""
 <style>
-    .stApp { background-color: #BFE6FF; }
-    h1 { color: #0B5ED7; text-align: center; }
-    h2, h3 { color: #0B5ED7; }
-    .stButton>button { background-color: #1E6BFF; color: white; border-radius: 20px; width: 100%; border: none; font-weight: bold; }
-    .stButton>button:hover { background-color: #0D4FD8; color: white; }
+    .stApp {
+        background-color: #0A2A5E;
+        background-image:
+            radial-gradient(circle, white 1.5px, transparent 1.5px),
+            radial-gradient(circle, #FFE97A 1.5px, transparent 1.5px),
+            radial-gradient(circle, white 1px, transparent 1px);
+        background-size: 120px 120px, 180px 180px, 90px 90px;
+        background-position: 0 0, 60px 40px, 30px 80px;
+    }
+    h1, h2, h3 { color: white !important; text-align: center; }
+    p, label, span, div { color: white !important; }
+    .stButton>button {
+        background-color: #BFE6FF !important;
+        color: black !important;
+        border-radius: 20px;
+        width: 100%;
+        border: none;
+        font-weight: bold;
+    }
+    .stButton>button:hover { background-color: #8FD4FF !important; color: black !important; }
+    /* biar kotak input tetep keliatan */
+    input, select { color: black !important; background-color: white !important; }
 </style>
 """, unsafe_allow_html=True)
 
-st.title("📅 Kabisat & Kalender")
-st.write("Halo Naomi! Cek tahun kabisat & lihat kalender yuk 🩵")
+st.title("🌙⭐ Kabisat & Kalender ⭐🌙")
+st.write("Halo Naomi! Cek tahun kabisat & lihat kalender yuk ✨")
+st.write("🌟 🌙 ⭐ 🌟 🌙 ⭐ 🌟 🌙")
 
 st.divider()
 
@@ -53,6 +71,6 @@ if st.button("Tampilkan Kalender"):
             if tgl == 0:
                 cols[i].write("")
             elif tgl == date.today().day and bulan == date.today().month and tahun_kal == date.today().year:
-                cols[i].markdown(f"**🔵 {tgl}**")
+                cols[i].markdown(f"**🌙 {tgl}**")
             else:
                 cols[i].write(str(tgl))
