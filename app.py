@@ -33,10 +33,37 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 def zodiak(d, m):
-    if (m==3 and d>=21) or (m==4 and d<=19): return "Aries ♈"
-    if (m==4 and d>=20) or (m==5 and d<=20): return "Taurus ♉"
-    if (m==5 and d>=21) or (m==6 and d<=20): return "Gemini ♊"
-    if (m==6 and d>=21) or (m==7 and d<=22): return "Cancer ♋"
-    if (m==7 and d>=23) or (m==8 and d<=22): return "Leo ♌"
-    if (m==8 and d>=23) or (m==9 and d<=22): return "Virgo ♍"
-    if (m==9 and d>=23
+    if m == 3 and d >= 21: return "Aries"
+    if m == 4 and d <= 19: return "Aries"
+    if m == 4 and d >= 20: return "Taurus"
+    if m == 5 and d <= 20: return "Taurus"
+    if m == 5 and d >= 21: return "Gemini"
+    if m == 6 and d <= 20: return "Gemini"
+    if m == 6 and d >= 21: return "Cancer"
+    if m == 7 and d <= 22: return "Cancer"
+    if m == 7 and d >= 23: return "Leo"
+    if m == 8 and d <= 22: return "Leo"
+    if m == 8 and d >= 23: return "Virgo"
+    if m == 9 and d <= 22: return "Virgo"
+    if m == 9 and d >= 23: return "Libra"
+    if m == 10 and d <= 22: return "Libra"
+    if m == 10 and d >= 23: return "Scorpio"
+    if m == 11 and d <= 21: return "Scorpio"
+    if m == 11 and d >= 22: return "Sagitarius"
+    if m == 12 and d <= 21: return "Sagitarius"
+    if m == 12 and d >= 22: return "Capricorn"
+    if m == 1 and d <= 19: return "Capricorn"
+    if m == 1 and d >= 20: return "Aquarius"
+    if m == 2 and d <= 18: return "Aquarius"
+    return "Pisces"
+
+st.title("Kabisat & Kalender")
+st.markdown("<p style='text-align:center; font-size:18px;'>Halo Naomi! ✨<br>Setiap tanggal punya cerita, yuk cari tahu hari spesialmu di sini!</p>", unsafe_allow_html=True)
+
+st.divider()
+
+# 1. KABISAT
+st.header("1. Cek Tahun Kabisat")
+tahun = st.number_input("Masukkan Tahun", min_value=1, max_value=9999, value=2026, step=1)
+if st.button("Cek Tahun"):
+   
