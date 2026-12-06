@@ -1,39 +1,52 @@
 import streamlit as st
 import calendar
+from datetime import date
 
 st.set_page_config(page_title="Kabisat & Kalender", page_icon="📅")
-st.title("📅 Aplikasi Tahun Kabisat & Kalender Bulanan")
-st.write("Cek tahun kabisat dan lihat kalender bulanan di sini!")
-st.write("---")
 
+st.markdown("""
+<style>
+    .main { background-color: #FFF5F7; }
+    h1 { color: #FF4B7A; text-align: center; }
+    .stButton>button { background-color: #FF4B7A; color: white; border-radius: 20px; width: 100%; }
+</style>
+""", unsafe_allow_html=True)
+
+st.title("📅 Kabisat & Kalender")
+st.write("Halo Naomi! Cek tahun kabisat & lihat kalender yuk ✨")
+
+st.divider()
+
+# FITUR 1
 st.header("1. Cek Tahun Kabisat")
-tahun = st.number_input("Masukkan Tahun", min_value=1, max_value=9999, value=2024, step=1)
+tahun = st.number_input("Masukkan Tahun", min_value=1, max_value=9999, value=2026, step=1)
 
 if st.button("Cek Tahun"):
-    kabisat = (tahun % 4 == 0 and tahun % 100 != 0) or (tahun % 400 == 0)
-    if kabisat:
-        st.success(f"Tahun {tahun} adalah TAHUN KABISAT! Ada 366 hari, Februari ada 29 hari.")
-        st.balloons()
+    if (tahun % 4 == 0 and tahun % 100 != 0) or (tahun % 400 == 0):
+        st.success(f"🎉 Tahun {tahun} adalah TAHUN KABISAT! Ada 29 Februari.")
     else:
-        st.info(f"Tahun {tahun} BUKAN tahun kabisat. Ada 365 hari, Februari ada 28 hari.")
+        st.info(f"Tahun {tahun} BUKAN tahun kabisat.")
 
-st.write("---")
+st.divider()
 
+# FITUR 2
 st.header("2. Kalender Bulanan")
-col1, col2 = st.columns(2)
-with col1:
-    bulan = st.selectbox("Pilih Bulan", list(range(1, 13)), format_func=lambda x: calendar.month_name[x])
-with col2:
-    tahun_kalender = st.number_input("Tahun Kalender", min_value=1, max_value=9999, value=2024, step=1)
+bulan = st.selectbox("Pilih Bulan", list(range(1,13)), format_func=lambda x: calendar.month_name[x])
+tahun_kal = st.number_input("Tahun Kalender", min_value=1, max_value=9999, value=2026, step=1)
 
 if st.button("Tampilkan Kalender"):
-    kal = calendar.month(tahun_kalender, bulan)
-    st.code(kal)
-    jumlah_hari = calendar.monthrange(tahun_kalender, bulan)[1]
-    nama_bulan = calendar.month_name[bulan]
-    st.write(f"Bulan {nama_bulan} {tahun_kalender} ada {jumlah_hari} hari")
-    cal = calendar.monthcalendar(tahun_kalender, bulan)
-    st.table(cal)
-
-st.write("---")
-st.caption("Dibuat oleh Naomi Amanda")
+    st.subheader(f"📆 {calendar.month_name[bulan]} {tahun_kal}")
+    cal = calendar.monthcalendar(tahun_kal, bulan)
+    cols = st.columns(7)
+    hari = ["Sen","Sel","Rab","Kam","Jum","Sab","Min"]
+    for i, h in enumerate(hari):
+        cols[i].markdown(f"**{h}**")
+    for minggu in cal:
+        cols = st.columns(7)
+        for i, tgl in enumerate(minggu):
+            if tgl == 0:
+                cols[i].write("")
+            elif tgl == date.today().day and bulan == date.today().month and tahun_kal == date.today().year:
+                cols[i].markdown(f"**🔴 {tgl}**")
+            else:
+                cols[i].write(str(tgl))
